@@ -106,4 +106,16 @@ Holm–Bonferroni across H1–H4, family-wise α = 0.05. We report raw and Holm-
   spikes means wide uncertainty.
 
 ## Deviations
-(none yet)
+1. **2026-12-06, still before any price data was downloaded. Clarification and one added robustness check.**
+   - Section A power analysis: placebo betas are **pooled per treated crop** (onion: placebos around H1–H3;
+     wheat: around H4). This is because one event has at most 4 placebo dates, too few for a stable SD.
+     The model-based clustered SE is reported alongside.
+   - The placebo exclusion list (`analysis/did.py: POLICY_CHANGES`) includes onion MEP and export-duty
+     changes as well as bans, so placebos avoid any export-policy change. The Sep-2024 and Apr-2025 dates in
+     that list are from memory of press reports and were not checked against DGFT notifications. They only
+     remove placebo dates, never add treated events.
+   - Section B robustness (added): the same test using a **standardised** anomaly, (month total − calendar
+     month mean) / calendar-month SD. The pre-registered "/ mean" anomaly explodes in dry months
+     (Jan–Apr rainfall is near 0 mm in these districts). The pre-registered version stays primary.
+   - Run order is enforced by `make analysis-power` (placebos only), then `make analysis`, with a commit
+     between them.

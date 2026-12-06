@@ -1,0 +1,17 @@
+.venv/
+.venv-airflow/
+.env
+data/
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+airflow_home/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.pytest_cache/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/

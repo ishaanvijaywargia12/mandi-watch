@@ -42,10 +42,19 @@ def fetch_page(resource: str, filters: dict[str, str], offset: int, limit: int,
             time.sleep(backoff * 2 ** attempt)
             continue
         if resp.status_code == 200:
-            body = resp.json()
-            if "records" not in body:
-                raise ApiError(f"unexpected body: {str(body)[:200]}")
-            return body
+            try:
+                body = resp.json()
+            except ValueError:
+                body = {}
+            if "records" in body:
+                return body
+            # The gateway sometimes wraps an upstream 503 in an HTTP 200 body
+            # ({"status": "error", "message": "...503 Service Unavailable..."}): retry it.
+            last = f"error body: {str(body.get('message', body))[:80]}"
+            if "503" in last or "Service Unavailable" in last or not body:
+                time.sleep(backoff * 2 ** attempt)
+                continue
+            raise ApiError(f"unexpected body: {str(body)[:200].replace(key, '***')}")
         if resp.status_code in (429, 500, 502, 503, 504):
             last = f"HTTP {resp.status_code}"
             time.sleep(backoff * 2 ** attempt)
@@ -62,8 +71,11 @@ def iter_pages(resource: str, filters: dict[str, str], key: str, limit: int = 10
         while True:
             page = fetch_page(resource, filters, offset, limit, key, session=http)
             yield offset, page
-            if len(page["records"]) < limit:
+            total = int(page.get("total") or 0)
+            if len(page["records"]) < limit and (not total or offset + len(page["records"]) >= total):
                 return
+            if not page["records"]:
+                raise ApiError(f"empty page at offset {offset} but total={total}")
             offset += limit
             time.sleep(delay)
 

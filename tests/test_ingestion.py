@@ -155,6 +155,19 @@ def test_resume_after_interruption(tmp_path, monkeypatch):
     assert n == 15 and fake.calls[0]["offset"] == 10
 
 
+def test_retries_gateway_503_wrapped_in_200(monkeypatch):
+    class S(FakeSession):
+        def get(self, url, params, headers, timeout):
+            self.calls.append(params)
+            if len(self.calls) == 1:
+                return FakeResp(200, {"status": "error", "message": "<h1>503 Service Unavailable</h1>"})
+            return FakeResp(200, {"records": [{"i": 1}]})
+    monkeypatch.setattr(datagov.time, "sleep", lambda s: None)
+    s = S(0)
+    assert datagov.fetch_page("res", {}, 0, 10, "k", session=s)["records"] == [{"i": 1}]
+    assert len(s.calls) == 2
+
+
 def test_rejects_error_body(monkeypatch):
     class S(FakeSession):
         def get(self, *a, **k):

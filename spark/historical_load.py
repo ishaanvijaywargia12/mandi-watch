@@ -47,7 +47,7 @@ def build(spark: SparkSession, raw: Path):
           .json(str(raw)))
     df = df.toDF(*[c.lower() for c in df.columns])
 
-    price = lambda c: F.regexp_replace(F.col(c), ",", "").cast("double")  # noqa: E731
+    price = lambda c: F.regexp_replace(F.col(c), ",", "").try_cast("double")  # noqa: E731  ("NA" -> null)
     raw_names = df.select(F.col("state").alias("raw_state"), F.col("district").alias("raw_district"),
                           F.trim("market").alias("market"))
     names = name_map(spark, raw_names)

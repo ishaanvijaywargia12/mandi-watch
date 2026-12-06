@@ -1,0 +1,232 @@
+{
+  "Onion": {
+    "placebos": [
+      {
+        "event": "H1",
+        "placebo_date": "2017-09-29",
+        "n_markets": 605,
+        "n_obs": 9312,
+        "beta": 0.251129,
+        "se": 0.009046,
+        "ci_low": 0.233398,
+        "ci_high": 0.268859,
+        "p": 0.0,
+        "pct_effect": 0.285475,
+        "pct_ci": [
+          0.262884,
+          0.308471
+        ]
+      },
+      {
+        "event": "H1",
+        "placebo_date": "2018-09-29",
+        "n_markets": 588,
+        "n_obs": 9098,
+        "beta": -0.037646,
+        "se": 0.005712,
+        "ci_low": -0.048843,
+        "ci_high": -0.02645,
+        "p": 0.0,
+        "pct_effect": -0.036947,
+        "pct_ci": [
+          -0.047669,
+          -0.026104
+        ]
+      },
+      {
+        "event": "H1",
+        "placebo_date": "2021-09-29",
+        "n_markets": 518,
+        "n_obs": 8061,
+        "beta": 0.108101,
+        "se": 0.006838,
+        "ci_low": 0.0947,
+        "ci_high": 0.121503,
+        "p": 0.0,
+        "pct_effect": 0.114161,
+        "pct_ci": [
+          0.099329,
+          0.129193
+        ]
+      },
+      {
+        "event": "H2",
+        "placebo_date": "2018-09-14",
+        "n_markets": 590,
+        "n_obs": 9125,
+        "beta": -0.093397,
+        "se": 0.005647,
+        "ci_low": -0.104464,
+        "ci_high": -0.082329,
+        "p": 0.0,
+        "pct_effect": -0.089168,
+        "pct_ci": [
+          -0.099193,
+          -0.079031
+        ]
+      },
+      {
+        "event": "H2",
+        "placebo_date": "2021-09-14",
+        "n_markets": 523,
+        "n_obs": 8108,
+        "beta": 0.09583,
+        "se": 0.006252,
+        "ci_low": 0.083576,
+        "ci_high": 0.108084,
+        "p": 0.0,
+        "pct_effect": 0.100572,
+        "pct_ci": [
+          0.087168,
+          0.114142
+        ]
+      },
+      {
+        "event": "H2",
+        "placebo_date": "2022-09-14",
+        "n_markets": 627,
+        "n_obs": 9725,
+        "beta": 0.052002,
+        "se": 0.005804,
+        "ci_low": 0.040627,
+        "ci_high": 0.063378,
+        "p": 0.0,
+        "pct_effect": 0.053378,
+        "pct_ci": [
+          0.041463,
+          0.065429
+        ]
+      },
+      {
+        "event": "H3",
+        "placebo_date": "2021-12-08",
+        "n_markets": 529,
+        "n_obs": 8197,
+        "beta": 0.059225,
+        "se": 0.009142,
+        "ci_low": 0.041307,
+        "ci_high": 0.077142,
+        "p": 0.0,
+        "pct_effect": 0.061014,
+        "pct_ci": [
+          0.042172,
+          0.080195
+        ]
+      },
+      {
+        "event": "H3",
+        "placebo_date": "2022-12-08",
+        "n_markets": 632,
+        "n_obs": 9771,
+        "beta": 0.223811,
+        "se": 0.00884,
+        "ci_low": 0.206486,
+        "ci_high": 0.241137,
+        "p": 0.0,
+        "pct_effect": 0.250835,
+        "pct_ci": [
+          0.22935,
+          0.272695
+        ]
+      },
+      {
+        "event": "H3",
+        "placebo_date": "2025-12-08",
+        "n_markets": 554,
+        "n_obs": 8338,
+        "beta": 0.400275,
+        "se": 0.012778,
+        "ci_low": 0.375232,
+        "ci_high": 0.425319,
+        "p": 0.0,
+        "pct_effect": 0.492235,
+        "pct_ci": [
+          0.455329,
+          0.530078
+        ]
+      }
+    ],
+    "n_placebos": 9,
+    "sd_placebo_beta": 0.152443,
+    "median_model_se": 0.006838,
+    "mde_log_alpha_0.05": 0.427083,
+    "mde_log_alpha_holm": 0.509058,
+    "mde_pct_alpha_0.05": 0.53278,
+    "mde_pct_alpha_holm": 0.663724
+  },
+  "Wheat": {
+    "placebos": [
+      {
+        "event": "H4",
+        "placebo_date": "2020-05-13",
+        "n_markets": 170,
+        "n_obs": 2337,
+        "beta": -0.001588,
+        "se": 0.004039,
+        "ci_low": -0.009504,
+        "ci_high": 0.006328,
+        "p": 0.69422,
+        "pct_effect": -0.001587,
+        "pct_ci": [
+          -0.009459,
+          0.006348
+        ]
+      },
+      {
+        "event": "H4",
+        "placebo_date": "2021-05-13",
+        "n_markets": 226,
+        "n_obs": 3246,
+        "beta": 0.01436,
+        "se": 0.003171,
+        "ci_low": 0.008146,
+        "ci_high": 0.020574,
+        "p": 6e-06,
+        "pct_effect": 0.014463,
+        "pct_ci": [
+          0.008179,
+          0.020787
+        ]
+      },
+      {
+        "event": "H4",
+        "placebo_date": "2023-05-13",
+        "n_markets": 362,
+        "n_obs": 5457,
+        "beta": 0.019696,
+        "se": 0.005412,
+        "ci_low": 0.009089,
+        "ci_high": 0.030303,
+        "p": 0.000273,
+        "pct_effect": 0.019891,
+        "pct_ci": [
+          0.00913,
+          0.030767
+        ]
+      },
+      {
+        "event": "H4",
+        "placebo_date": "2024-05-13",
+        "n_markets": 275,
+        "n_obs": 4075,
+        "beta": -0.072474,
+        "se": 0.00315,
+        "ci_low": -0.078648,
+        "ci_high": -0.066299,
+        "p": 0.0,
+        "pct_effect": -0.06991,
+        "pct_ci": [
+          -0.075635,
+          -0.064149
+        ]
+      }
+    ],
+    "n_placebos": 4,
+    "sd_placebo_beta": 0.042618,
+    "median_model_se": 0.003605,
+    "mde_log_alpha_0.05": 0.119399,
+    "mde_log_alpha_holm": 0.142316,
+    "mde_pct_alpha_0.05": 0.126819,
+    "mde_pct_alpha_holm": 0.152941
+  }
+}

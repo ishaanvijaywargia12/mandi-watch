@@ -33,7 +33,7 @@ def build(spark: SparkSession, raw: Path):
     # recursiveFileLookup also turns off partition discovery, so folder names like
     # commodity=Onion don't become columns that clash with the record's own fields.
     df = (spark.read.option("multiLine", True).option("primitivesAsString", True)
-          .option("recursiveFileLookup", True).option("pathGlobFilter", "offset=*.json")
+          .option("recursiveFileLookup", True).option("pathGlobFilter", "offset=*.json*")
           .json(str(raw)))
     df = df.toDF(*[c.lower() for c in df.columns])
 

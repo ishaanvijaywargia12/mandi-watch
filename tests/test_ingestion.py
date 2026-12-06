@@ -124,7 +124,7 @@ def test_pagination_retry_and_resume(tmp_path, monkeypatch):
     n = datagov.land_pages("res", {"Commodity": "Onion"}, tmp_path, "k", limit=10, delay=0)
     assert n == 25
     assert sorted(p.name for p in tmp_path.iterdir()) == [
-        "offset=0000000.json", "offset=0000010.json", "offset=0000020.json"]
+        "offset=00000000.json", "offset=00000010.json", "offset=00000020.json"]
     assert fake.calls[0]["filters[Commodity]"] == "Onion"
     # second run: last page was short, so nothing more is fetched
     calls_before = len(fake.calls)

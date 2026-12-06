@@ -91,7 +91,8 @@ def main() -> None:
 
     spark = (SparkSession.builder.master("local[*]").appName("mandi-historical-load")
              .config("spark.sql.session.timeZone", "Asia/Kolkata")
-             .config("spark.driver.memory", "4g").getOrCreate())
+             .config("spark.driver.memory", "6g")
+             .config("spark.ui.showConsoleProgress", "false").getOrCreate())
     spark.sparkContext.setLogLevel("WARN")
 
     clean, ranked = build(spark, args.raw)

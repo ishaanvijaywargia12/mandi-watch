@@ -19,7 +19,7 @@ def test_historical_load_on_fixture(tmp_path):
                    check=True, capture_output=True)
     r = json.loads(report.read_text())
     assert r["rows_read"] == 7
-    assert r["rows_unparsed_date"] == 1
+    assert r["rows_unparseable"] == 1
     assert r["duplicate_rows_dropped"] == 1           # repeated Lasalgaon 03/01 row
     assert r["rows_written"] == 5
     assert r["market_spellings_merged"] == 1          # "Lasalgaon APMC" + "Lasalgaon"

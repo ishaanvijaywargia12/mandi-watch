@@ -21,10 +21,20 @@ os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 
 from pyspark.sql import SparkSession, Window  # noqa: E402
 from pyspark.sql import functions as F  # noqa: E402
-from pyspark.sql.types import StringType  # noqa: E402
 
 from mandi import config, dq  # noqa: E402
-from mandi.normalise import market_key  # noqa: E402
+from mandi.normalise import canonical_district, canonical_state, market_key  # noqa: E402
+
+
+def name_map(spark: SparkSession, raw_names):
+    """Normalise each DISTINCT (state, district, market) spelling once in plain Python,
+    then broadcast-join it back. There are only thousands of distinct names against
+    millions of rows, so this is far cheaper than a Python UDF on every row."""
+    distinct = raw_names.distinct().toPandas()
+    distinct["state"] = distinct["raw_state"].map(canonical_state)
+    distinct["district"] = distinct["raw_district"].map(canonical_district)
+    distinct["market_key"] = distinct["market"].map(market_key)
+    return spark.createDataFrame(distinct)
 
 
 def build(spark: SparkSession, raw: Path):
@@ -37,16 +47,17 @@ def build(spark: SparkSession, raw: Path):
           .json(str(raw)))
     df = df.toDF(*[c.lower() for c in df.columns])
 
-    market_key_udf = F.udf(market_key, StringType())
     price = lambda c: F.regexp_replace(F.col(c), ",", "").cast("double")  # noqa: E731
+    raw_names = df.select(F.col("state").alias("raw_state"), F.col("district").alias("raw_district"),
+                          F.trim("market").alias("market"))
+    names = name_map(spark, raw_names)
 
     clean = df.select(
         F.coalesce(F.try_to_date("arrival_date", "dd/MM/yyyy"),
                    F.try_to_date("arrival_date", "yyyy-MM-dd")).alias("arrival_date"),
-        F.initcap(F.trim("state")).alias("state"),
-        F.initcap(F.trim("district")).alias("district"),
+        F.col("state").alias("raw_state"),
+        F.col("district").alias("raw_district"),
         F.trim("market").alias("market"),
-        market_key_udf(F.col("market")).alias("market_key"),
         F.trim("commodity").alias("commodity"),
         F.coalesce(F.trim("variety"), F.lit("")).alias("variety"),
         F.coalesce(F.trim("grade"), F.lit("")).alias("grade"),
@@ -54,13 +65,16 @@ def build(spark: SparkSession, raw: Path):
         price("max_price").alias("max_price"),
         price("modal_price").alias("modal_price"),
     )
+    clean = (clean.join(F.broadcast(names), ["raw_state", "raw_district", "market"], "left")
+             .drop("raw_state", "raw_district"))
 
     # Flag (don't drop) rows that break a validity rule; keep the rule name for debugging.
     flags = [F.when(F.expr(rule), F.lit(name)) for name, rule in dq.ROW_RULES.items()]
     clean = (clean
              .withColumn("dq_reasons", F.concat_ws(",", *flags))
              .withColumn("dq_bad", F.col("dq_reasons") != "")
-             .withColumn("unparsed_date", F.col("arrival_date").isNull()))
+             .withColumn("unparsed_date", F.col("arrival_date").isNull() | F.col("market_key").isNull()
+                         | F.col("state").isNull() | F.col("commodity").isNull()))
 
     # Exact duplicates on the grain: keep one row (the API repeats rows across pages).
     w = Window.partitionBy(*dq.GRAIN).orderBy(F.col("modal_price").desc_nulls_last())
@@ -84,7 +98,7 @@ def main() -> None:
     ranked.cache()
     report = {
         "rows_read": clean.count(),
-        "rows_unparsed_date": ranked.filter("unparsed_date").count(),
+        "rows_unparseable": ranked.filter("unparsed_date").count(),
         "duplicate_rows_dropped": ranked.filter("_rn > 1").count(),
         "rows_flagged_bad": ranked.filter("_rn = 1 AND dq_bad").count(),
         "flag_counts": {r["dq_reasons"]: r["count"] for r in

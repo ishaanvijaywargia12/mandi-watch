@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from mandi import datagov, dq, ingest
-from mandi.normalise import clean_record, market_key
+from mandi.normalise import canonical_district, canonical_state, clean_record, market_key
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -35,6 +35,20 @@ def test_clean_record_handles_both_spellings():
     assert a == b
     assert a["arrival_date"] == date(2024, 1, 2)
     assert a["min_price"] == 1500.0 and a["state"] == "Maharashtra"
+
+
+@pytest.mark.parametrize("raw,expected", [
+    ("Keralam", "Kerala"), ("Kerala", "Kerala"), ("Uttrakhand", "Uttarakhand"),
+    ("NCT of Delhi", "Delhi"), ("jammu and kashmir", "Jammu and Kashmir"),
+    ("  Tamil   Nadu ", "Tamil Nadu"),
+])
+def test_canonical_state(raw, expected):
+    assert canonical_state(raw) == expected
+
+
+def test_canonical_district():
+    assert canonical_district("Ahmednagar") == canonical_district("AHILYANAGAR") == "Ahilyanagar"
+    assert canonical_district("Bangalore") == "Bengaluru"
 
 
 def test_clean_record_blank_price_is_none():

@@ -49,6 +49,30 @@ def market_key(name: str) -> str:
     return " ".join(tokens)
 
 
+# State spellings that differ between feeds or over time -> one canonical name.
+STATE_ALIASES = {
+    "keralam": "Kerala",
+    "uttrakhand": "Uttarakhand",
+    "chattisgarh": "Chhattisgarh",
+    "orissa": "Odisha",
+    "pondicherry": "Puducherry",
+    "nct of delhi": "Delhi",
+    "delhi": "Delhi",
+    "andaman and nicobar": "Andaman and Nicobar Islands",
+}
+
+
+def canonical_state(name: str) -> str:
+    s = " ".join(str(name).split())
+    return STATE_ALIASES.get(s.lower(), s.title().replace(" And ", " and "))
+
+
+def canonical_district(name: str) -> str:
+    """'Ahmednagar' and 'Ahilyanagar' (renamed 2024) become one district."""
+    tokens = re.sub(r"[^a-z0-9 ]+", " ", str(name).lower()).split()
+    return " ".join(ALIASES.get(t, t) for t in tokens).title()
+
+
 def _price(value) -> float | None:
     if value is None or str(value).strip() in ("", "NA", "-"):
         return None
@@ -74,8 +98,8 @@ def clean_record(rec: dict) -> dict:
     market = str(r["market"]).strip()
     return {
         "arrival_date": _date(str(r["arrival_date"])),
-        "state": str(r["state"]).strip().title(),
-        "district": str(r["district"]).strip().title(),
+        "state": canonical_state(r["state"]),
+        "district": canonical_district(r["district"]),
         "market": market,
         "market_key": market_key(market),
         "commodity": str(r["commodity"]).strip(),

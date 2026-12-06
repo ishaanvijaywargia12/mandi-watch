@@ -1,0 +1,7 @@
+mandi_watch:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MANDI_DUCKDB', 'warehouse/mandi.duckdb') }}"
+      threads: 4

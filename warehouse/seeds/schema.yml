@@ -1,0 +1,7 @@
+version: 2
+seeds:
+  - name: crops
+    description: Tracked commodities, their Hindi names (used in alerts) and their role in the analysis.
+    columns:
+      - name: commodity
+        data_tests: [unique, not_null]

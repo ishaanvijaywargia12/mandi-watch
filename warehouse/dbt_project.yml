@@ -1,0 +1,21 @@
+name: mandi_watch
+version: "1.0"
+profile: mandi_watch
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+clean-targets: ["target"]
+
+vars:
+  # Paths are relative to the repo root (make and the DAG run dbt from there).
+  lake: "data/lake"
+  # Pre-registered outlier rule: >10x or <1/10 of the crop's national weekly median.
+  outlier_ratio: 10
+
+models:
+  mandi_watch:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

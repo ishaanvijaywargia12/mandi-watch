@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: stg_prices
+    description: >
+      Clean AGMARKNET price rows from the Spark historical load and the daily DAG.
+      Rows failing the shared DQ rules are removed; one row per grain.
+    data_tests:
+      - unique_combination:
+          columns: [arrival_date, state, district, market_key, commodity, variety, grade]
+    columns:
+      - name: arrival_date
+        data_tests: [not_null]
+      - name: market_key
+        description: Normalised market name (mandi/normalise.py market_key).
+        data_tests: [not_null]
+      - name: modal_price
+        description: Most common traded price that day, Rs per quintal.
+        data_tests: [not_null, positive]
+  - name: stg_rainfall
+    description: Daily rainfall per producing district, latest DAG run wins.
+    data_tests:
+      - unique_combination:
+          columns: [obs_date, district]
+    columns:
+      - name: rain_mm
+        data_tests: [not_null]

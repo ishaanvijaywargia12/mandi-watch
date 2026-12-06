@@ -37,7 +37,7 @@ def mandi_daily():
     def dbt_build() -> None:
         dbt = ROOT / ".venv" / "bin" / "dbt"  # dbt lives in the main venv
         subprocess.run([str(dbt), "build", "--project-dir", str(ROOT / "warehouse"),
-                        "--profiles-dir", str(ROOT / "warehouse")], check=True)
+                        "--profiles-dir", str(ROOT / "warehouse")], check=True, cwd=ROOT)
 
     check_and_write(land()) >> dbt_build()
 

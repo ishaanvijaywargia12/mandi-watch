@@ -1,0 +1,77 @@
+version: 2
+models:
+  - name: dim_date
+    description: Calendar dimension (one row per day), with ISO week start used by every weekly mart.
+    columns:
+      - name: date_key
+        description: yyyymmdd integer.
+        data_tests: [unique, not_null]
+      - name: week_start
+        data_tests: [not_null]
+  - name: dim_state
+    columns:
+      - name: state_id
+        data_tests: [unique, not_null]
+      - name: state
+        data_tests: [unique, not_null]
+  - name: dim_market
+    description: One row per normalised market (state + district + market_key).
+    columns:
+      - name: market_id
+        data_tests: [unique, not_null]
+      - name: state_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_state'), field: state_id}}
+      - name: n_spellings
+        description: Raw AGMARKNET spellings merged into this market by normalisation.
+  - name: dim_crop
+    description: Tracked crops with Hindi names (for alerts) and their role in the analysis.
+    columns:
+      - name: crop_id
+        data_tests: [unique, not_null]
+  - name: fct_daily_price
+    description: >
+      Fact table. Grain = market x crop x variety x grade x day. Prices in Rs/quintal.
+      is_outlier = pre-registered rule (>10x or <1/10 of the crop's national weekly median).
+    columns:
+      - name: price_id
+        data_tests: [unique, not_null]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: market_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_market'), field: market_id}}
+      - name: crop_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_crop'), field: crop_id}}
+      - name: state_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_state'), field: state_id}}
+      - name: modal_price
+        data_tests: [not_null, positive]
+  - name: fct_daily_rainfall
+    columns:
+      - name: date_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: rain_mm
+        data_tests: [not_null]
+  - name: mart_weekly_market_price
+    description: Market x crop x ISO-week panel used by the difference-in-differences analysis.
+    data_tests:
+      - unique_combination:
+          columns: [market_id, commodity, week_start]
+  - name: mart_national_weekly_price
+    description: National weekly median price per crop; the forecasting target and BI headline.
+    data_tests:
+      - unique_combination:
+          columns: [commodity, week_start]
+  - name: mart_monthly_rainfall_anomaly
+    description: Monthly rainfall and anomaly vs the same calendar month's mean (pre-registration B).
+    data_tests:
+      - unique_combination:
+          columns: [district, month_start]

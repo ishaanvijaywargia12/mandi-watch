@@ -1,0 +1,6 @@
+commodity,crop_name,crop_name_hi,crop_group,season,role
+Onion,Onion,प्याज़,vegetable,kharif+rabi,forecast target; DiD treated (H1-H3)
+Tomato,Tomato,टमाटर,vegetable,all-year,forecast target
+Potato,Potato,आलू,vegetable,rabi,DiD control for onion
+Wheat,Wheat,गेहूं,cereal,rabi,DiD treated (H4)
+Bengal Gram(Gram)(Whole),Gram,चना,pulse,rabi,DiD control for wheat

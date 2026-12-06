@@ -4,7 +4,7 @@
     "series_end": "2026-11-30",
     "weeks_missing": 60,
     "origins": 149,
-    "runtime_s": 63.6,
+    "runtime_s": 63.4,
     "accuracy": [
       {
         "model": "ets",
@@ -195,7 +195,7 @@
     "series_end": "2026-11-30",
     "weeks_missing": 62,
     "origins": 149,
-    "runtime_s": 59.0,
+    "runtime_s": 58.9,
     "accuracy": [
       {
         "model": "ets",

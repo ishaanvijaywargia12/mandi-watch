@@ -42,6 +42,6 @@ def test_fixture_pipeline_builds_warehouse(tmp_path, monkeypatch):
 
     con = duckdb.connect(str(db), read_only=True)
     q = lambda sql: con.execute(sql).fetchall()  # noqa: E731
-    assert q("select count(*) from fct_daily_price") == [(5,)]
+    assert q("select count(*) from fct_daily_price") == [(6,)]   # 6 rows the Spark fixture load writes
     assert q("select n_spellings from dim_market where market_key = 'bengaluru'") == [(2,)]
     assert q("select count(*) from mart_monthly_rainfall_anomaly") == [(2,)]

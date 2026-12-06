@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-06T20:19:54.283506Z",
+  "elapsed_s": 10.3,
+  "counts": {
+    "model:success": 11,
+    "seed:success": 1,
+    "test:pass": 39
+  },
+  "row_counts": {
+    "fct_daily_price": 14757211,
+    "mart_weekly_market_price": 3231349,
+    "mart_national_weekly_price": 6700,
+    "fct_daily_rainfall": 34824,
+    "dim_market": 3720,
+    "dim_date": 9462
+  },
+  "fct_daily_price_outliers": 16327
+}

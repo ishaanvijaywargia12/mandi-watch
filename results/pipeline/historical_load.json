@@ -1,0 +1,15 @@
+{
+  "rows_read": 15128666,
+  "rows_unparseable": 0,
+  "duplicate_rows_dropped": 354401,
+  "rows_flagged_bad": 17699,
+  "flag_counts": {
+    "modal_outside_min_max": 8695,
+    "min_gt_max,modal_outside_min_max": 8961,
+    "modal_implausibly_high": 43
+  },
+  "market_spellings_merged": 2839,
+  "rows_written": 14774265,
+  "date_min": "2001-01-10",
+  "date_max": "2026-12-05"
+}

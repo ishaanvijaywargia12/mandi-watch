@@ -25,3 +25,8 @@ a cut-off by 10 and checks that no forecast whose target window ends before the 
 **Performance note:** HistGradientBoosting's OpenMP threads made each fit 33× slower on these tiny
 training sets (20 s vs 0.6 s per call, measured on this laptop). The model now runs single-threaded
 through `threadpoolctl`.
+
+## What the real data said (2026-12-07, 149 origins)
+Gradient boosting beat last-value at 4 weeks by 8.2% (onion) and 13.1% (tomato) in MAE; ETS was better for
+onion at 1 week but worse than last-value for tomato beyond 1 week. Spike recall: tomato 10/30 (GBM),
+onion at most 2/12, so onion alerts are not reliable. Tables: `results/forecast/`, summary in `README.md`.

@@ -17,13 +17,20 @@ Read that first; this note explains the code.
 - Multiple testing: Holm–Bonferroni step-down across H1–H4 (adjusted p-values kept monotone).
 - E5 triple difference: stacks the event-year window with the same window a year earlier, so a gap
   change that happens every year at that date (seasonality) cancels. A test plants such a seasonal drop
-  and checks that the triple difference removes it while plain DiD is fooled.
+  and checks that the triple difference removes it while plain DiD is fooled. Its ~1,000 market×year
+  fixed effects are absorbed by within-demeaning (Frisch–Waugh–Lovell) rather than dummy columns, because
+  numpy's SVD failed to converge on the dummy version for H1. A test shows both give identical β and SE.
 
 ## Rainfall → price (`analysis/rainfall.py`)
 Monthly Δlog national price on 3 of its own lags, 3 lags of the rainfall anomaly and month dummies,
-with Newey–West SEs. Wald test that the rainfall lags are all 0 (Granger-style), and Σb with its CI.
+with Newey–West SEs. Wald χ²(3) test (HAC covariance) that the rainfall lags are all 0 (Granger-style), and Σb with its CI.
 This is predictive precedence only; it says nothing on its own about causation.
 
 ## Synthetic checks
 The tests plant known effects: the code must recover a −20% effect inside its CI, give an insignificant
 result when there is no effect, flag a planted pre-trend, and detect a planted rainfall lead but not noise.
+
+## What the real data said (2026-12-07)
+All four primary DiD estimates failed the pre-trend test; the study is inconclusive on the causal effect of
+export bans. The placebo SD was ~20× the clustered model SE, so a β ÷ placebo-SD table was added (logged as
+Deviation 2). Rainfall showed no Granger-style lead on prices. Full tables: `results/analysis/REPORT.md`.

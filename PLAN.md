@@ -67,6 +67,6 @@ Fixtures in `tests/fixtures/` are hand-written in the API's documented shape. Th
 
 ## Open decisions / needs from the owner
 
-1. **data.gov.in API key**: register at data.gov.in (the owner accepts the terms themselves), then add `DATA_GOV_IN_API_KEY=...` to `.env`.
+1. ~~data.gov.in API key~~: done 2026-12-06 (owner registered; key in `.env`, gitignored). Full history downloaded 2026-12-06/07.
 2. Tableau Public publishing needs the owner's Tableau account; we prepare the extract and the steps.
 3. Databricks Free Edition (optional): the owner creates the account.

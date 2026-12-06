@@ -1,0 +1,16 @@
+{
+  "rows": 891,
+  "checks": {
+    "modal_missing_or_nonpositive": 0,
+    "min_gt_max": 0,
+    "modal_outside_min_max": 0,
+    "modal_implausibly_high": 0,
+    "duplicate_rows": 0,
+    "conflicting_duplicates": 0,
+    "price_outliers_vs_daily_median": 3,
+    "market_names_merged": 0
+  },
+  "arrival_dates": [
+    "2026-12-06"
+  ]
+}

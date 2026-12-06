@@ -8,7 +8,7 @@ export AIRFLOW__CORE__DAGS_FOLDER := $(CURDIR)/dags
 export AIRFLOW__CORE__LOAD_EXAMPLES := False
 
 .PHONY: help setup test test-fast dags-check weather-history prices-history spark-load \
-        warehouse docs forecast analysis bi all
+        warehouse docs forecast analysis-power analysis bi all
 
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/ —/'
@@ -45,10 +45,13 @@ docs:            ## dbt docs
 forecast:        ## rolling-origin forecast evaluation -> results/forecast/
 	$(PY) -m forecasting.evaluate
 
-analysis:        ## pre-registered DiD, power, Granger -> results/analysis/
-	$(PY) -m analysis.run_all
+analysis-power:  ## step 1: placebo power analysis only (commit before running `analysis`)
+	$(PY) -m analysis.run_all --phase power
+
+analysis:        ## step 2: pre-registered DiD, Holm, exploratory, Granger -> results/analysis/
+	$(PY) -m analysis.run_all --phase main
 
 bi:              ## Tableau extract + Hindi alerts -> results/bi/
 	$(PY) -m bi.export
 
-all: weather-history prices-history spark-load warehouse forecast analysis bi test
+all: weather-history prices-history spark-load warehouse forecast analysis-power analysis bi test

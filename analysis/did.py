@@ -153,9 +153,27 @@ def triple_difference(panel: pd.DataFrame, ev: Event) -> dict:
     if now["market_id"].nunique() < 5 or before["market_id"].nunique() < 5:
         return {"beta_ddd": np.nan, "se": np.nan, "p": np.nan, "n_markets": both["market_id"].nunique()}
     both["mkt_year"] = both["market_id"] + "_" + both["event_year"].astype(str)
-    fit = smf.ols("gap ~ post + post:event_year + C(mkt_year)", data=both).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(both["market_id"])[0]})
-    k = "post:event_year"
-    lo, hi = fit.conf_int().loc[k]
-    return {"beta_ddd": fit.params[k], "se": fit.bse[k], "ci_low": lo, "ci_high": hi,
-            "p": fit.pvalues[k], "n_markets": both["market_id"].nunique()}
+    both["post_x_year"] = both["post"] * both["event_year"]
+    b, se = fe_ols_cluster(both, "gap", ["post", "post_x_year"], fe="mkt_year", cluster="market_id")
+    from scipy.stats import norm
+    return {"beta_ddd": b[1], "se": se[1], "ci_low": b[1] - 1.96 * se[1], "ci_high": b[1] + 1.96 * se[1],
+            "p": 2 * norm.sf(abs(b[1] / se[1])), "n_markets": both["market_id"].nunique()}
+
+
+def fe_ols_cluster(d: pd.DataFrame, y: str, xs: list[str], fe: str, cluster: str):
+    """OLS with one set of fixed effects absorbed by demeaning (Frisch-Waugh-Lovell), and
+    market-clustered SEs. Gives the same numbers as `y ~ xs + C(fe)` with statsmodels'
+    cluster covariance (same small-sample correction, counting the absorbed effects), but
+    without building ~1,000 dummy columns, where numpy's SVD can fail to converge."""
+    cols = [y] + xs
+    dm = d[cols] - d.groupby(fe)[cols].transform("mean")
+    X, Y = dm[xs].to_numpy(float), dm[y].to_numpy(float)
+    xtx_inv = np.linalg.inv(X.T @ X)
+    beta = xtx_inv @ X.T @ Y
+    u = Y - X @ beta
+    groups = pd.factorize(d[cluster])[0]
+    scores = np.zeros((groups.max() + 1, len(xs)))
+    np.add.at(scores, groups, X * u[:, None])
+    n, k, g = len(Y), len(xs) + d[fe].nunique(), groups.max() + 1
+    meat = scores.T @ scores * (g / (g - 1)) * ((n - 1) / (n - k))
+    return beta, np.sqrt(np.diag(xtx_inv @ meat @ xtx_inv))

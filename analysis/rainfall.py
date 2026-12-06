@@ -38,7 +38,7 @@ def granger(df: pd.DataFrame) -> dict:
     # SE of the sum of coefficients: sqrt(1' V 1) over the rain-lag block
     v = fit.cov_params().loc[names, names].to_numpy()
     se_sum = float(np.sqrt(np.ones(LAGS) @ v @ np.ones(LAGS)))
-    return {"n_months": int(fit.nobs), "wald_F": float(test.statistic), "p": float(test.pvalue),
+    return {"n_months": int(fit.nobs), "wald_chi2": float(test.statistic), "p": float(test.pvalue),
             "sum_b": float(sum_b), "sum_b_se": se_sum,
             "sum_b_ci": [float(sum_b - 1.96 * se_sum), float(sum_b + 1.96 * se_sum)],
             "coefs": {n: float(fit.params[n]) for n in names}, "r2": float(fit.rsquared)}

@@ -119,3 +119,15 @@ Holm–Bonferroni across H1–H4, family-wise α = 0.05. We report raw and Holm-
      (Jan–Apr rainfall is near 0 mm in these districts). The pre-registered version stays primary.
    - Run order is enforced by `make analysis-power` (placebos only), then `make analysis`, with a commit
      between them.
+2. **2026-12-07, after the main results were first computed.** Implementation and reporting only; no
+   hypothesis, window, sample rule, model or test was changed.
+   - E5 (triple difference): the stacked model with ~1,140 market×year dummies made numpy's SVD fail to
+     converge for H1. It is now estimated by absorbing those fixed effects (within-demeaning, Frisch–Waugh–
+     Lovell) with the same clustered SE and small-sample correction. On H2–H4, which ran either way, the two
+     give identical β and SE (to ~12 digits); `tests/test_analysis.py` checks the equivalence.
+   - Section B: the reported statistic is a Wald χ²(3) (statsmodels returns χ² when the covariance is HAC),
+     not an F. The p-values were always computed from the χ² and are unchanged; only the label was wrong.
+   - Added, post hoc and descriptive only: each primary β divided by the placebo SD, and the count of
+     placebos at least as large. Added because the clustered model SEs (median 0.007 for onion) turned out
+     ~20× smaller than the placebo SD (0.152), so Holm-adjusted model p-values overstate certainty. The
+     pre-registered inference (model p, Holm, pre-trend flag, MDE flag) is still reported unchanged.

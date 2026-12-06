@@ -114,3 +114,18 @@ def test_granger_detects_planted_lead_and_not_noise():
     assert r["p"] < 0.001 and r["sum_b"] < 0
     noise_price = pd.Series(1000 * np.exp(rng.normal(0, 0.05, len(idx)).cumsum()), index=idx)
     assert rainfall.granger(rainfall.build_frame(noise_price, anom))["p"] > 0.01
+
+
+def test_fe_ols_cluster_matches_dummy_regression():
+    import statsmodels.formula.api as smf
+    from analysis.did import fe_ols_cluster
+    rng = np.random.default_rng(3)
+    d = pd.DataFrame({"m": np.repeat([f"m{i}" for i in range(30)], 20)})
+    d["fe"] = d["m"] + "_" + (np.arange(len(d)) % 2).astype(str)
+    d["x1"] = rng.integers(0, 2, len(d))
+    d["x2"] = d["x1"] * (np.arange(len(d)) % 2)
+    d["y"] = 0.3 * d["x1"] - 0.2 * d["x2"] + d["fe"].map(hash).mod(7) + rng.normal(size=len(d))
+    fit = smf.ols("y ~ x1 + x2 + C(fe)", data=d).fit(
+        cov_type="cluster", cov_kwds={"groups": pd.factorize(d["m"])[0]})
+    b, se = fe_ols_cluster(d, "y", ["x1", "x2"], fe="fe", cluster="m")
+    assert np.allclose(b, fit.params[["x1", "x2"]]) and np.allclose(se, fit.bse[["x1", "x2"]])

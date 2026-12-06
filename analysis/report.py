@@ -62,6 +62,20 @@ def write_report(res: dict, power: dict, out: Path) -> None:
         if r.get("event_study"):
             plot_event_study(eid, ev, r["event_study"], out / f"event_study_{eid}.png")
     L += ["", "Event-study plots: `results/analysis/event_study_H*.png`.", "",
+          "### Placebo scale (added after results, descriptive — Deviation 2)", "",
+          "The clustered model SEs above are far smaller than the spread of the same estimator at "
+          "placebo dates, so their p-values overstate certainty. This table puts each β on the placebo scale.",
+          "", "| ID | β (log pts) | placebo SD | β ÷ placebo SD | placebos at least as large (absolute) |",
+          "|---|---|---|---|---|"]
+    for eid, r in res["primary"].items():
+        pw = power.get(r["event"]["treated"], {})
+        sd = pw.get("sd_placebo_beta")
+        pl = [abs(x["beta"]) for x in pw.get("placebos", []) if x.get("beta") is not None]
+        if r.get("beta") is None or not sd:
+            continue
+        k = sum(b >= abs(r["beta"]) for b in pl)
+        L.append(f"| {eid} | {r['beta']:+.3f} | {sd:.3f} | {r['beta'] / sd:+.2f} | {k} of {len(pl)} |")
+    L += ["",
           "## Exploratory (not corrected, not confirmatory)", "",
           "| ID | What | markets | effect (95% CI) | p | lead-test p |", "|---|---|---|---|---|---|"]
     for eid, r in res["exploratory"].items():
@@ -75,11 +89,11 @@ def write_report(res: dict, power: dict, out: Path) -> None:
         L.append(f"| {eid}-E5 | triple difference vs same weeks a year earlier | {ddd['n_markets']} | "
                  f"{_pct(ddd['beta_ddd'])} ({_pct(ddd.get('ci_low'))} to {_pct(ddd.get('ci_high'))}) | {_p(ddd['p'])} | — |")
     L += ["", "## Rainfall → price (Granger-style, Holm across onion and tomato)", "",
-          "| Crop | months | F | p | p (Holm) | Σb (95% CI) | robustness: z-anomaly p, Σb |",
+          "| Crop | months | Wald χ²(3) | p | p (Holm) | Σb (95% CI) | robustness: z-anomaly p, Σb |",
           "|---|---|---|---|---|---|---|"]
     for crop, v in res["rainfall"].items():
         a, z = v["primary_pct_anomaly"], v["robust_z_anomaly"]
-        L.append(f"| {crop} | {a['n_months']} | {a['wald_F']:.2f} | {_p(a['p'])} | {_p(a.get('p_holm'))} | "
+        L.append(f"| {crop} | {a['n_months']} | {a['wald_chi2']:.2f} | {_p(a['p'])} | {_p(a.get('p_holm'))} | "
                  f"{a['sum_b']:+.4f} ({a['sum_b_ci'][0]:+.4f} to {a['sum_b_ci'][1]:+.4f}) | {_p(z['p'])}, {z['sum_b']:+.4f} |")
     L += ["", "Σb = sum of the three rainfall-lag coefficients (effect on monthly Δlog price of a one-unit "
           "anomaly). A shortfall raising prices would show as Σb < 0. Granger tests predictive precedence, "

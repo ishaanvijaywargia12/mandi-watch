@@ -15,3 +15,5 @@ warehouse/target/
 warehouse/logs/
 warehouse/dbt_packages/
 logs/
+# ~290 MB Tableau extract; regenerate with `make bi`
+results/bi/weekly_market_prices.csv

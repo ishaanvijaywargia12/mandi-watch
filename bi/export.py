@@ -62,7 +62,8 @@ def main() -> None:
     latest = latest_forecasts(db)
     latest.to_csv(OUT / "latest_forecast.csv", index=False)
     alerts = latest[latest["h_weeks"] == 4][["crop", "as_of_week", "spike_alert", "alert_hi"]]
-    (OUT / "alerts_hi.json").write_text(json.dumps(alerts.astype(str).to_dict("records"),
+    (OUT / "alerts_hi.json").write_text(json.dumps(alerts.assign(as_of_week=alerts["as_of_week"].astype(str),
+                                                                 spike_alert=alerts["spike_alert"].astype(bool)).to_dict("records"),
                                                    ensure_ascii=False, indent=2))
     print(alerts.to_string(index=False))
 

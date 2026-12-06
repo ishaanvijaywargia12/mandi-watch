@@ -1,0 +1,384 @@
+{
+  "Onion": {
+    "series_start": "2002-03-04",
+    "series_end": "2026-11-30",
+    "weeks_missing": 60,
+    "origins": 149,
+    "runtime_s": 63.6,
+    "accuracy": [
+      {
+        "model": "ets",
+        "h": 1,
+        "n": 149,
+        "mae": 99.5209,
+        "mape": 0.0409,
+        "mase": 0.1534
+      },
+      {
+        "model": "ets",
+        "h": 2,
+        "n": 149,
+        "mae": 176.7031,
+        "mape": 0.0681,
+        "mase": 0.2724
+      },
+      {
+        "model": "ets",
+        "h": 3,
+        "n": 149,
+        "mae": 254.1897,
+        "mape": 0.097,
+        "mase": 0.3918
+      },
+      {
+        "model": "ets",
+        "h": 4,
+        "n": 149,
+        "mae": 329.3755,
+        "mape": 0.1227,
+        "mase": 0.5077
+      },
+      {
+        "model": "gbm",
+        "h": 1,
+        "n": 149,
+        "mae": 101.1262,
+        "mape": 0.0405,
+        "mase": 0.1559
+      },
+      {
+        "model": "gbm",
+        "h": 2,
+        "n": 149,
+        "mae": 182.2952,
+        "mape": 0.0674,
+        "mase": 0.281
+      },
+      {
+        "model": "gbm",
+        "h": 3,
+        "n": 149,
+        "mae": 258.6233,
+        "mape": 0.0934,
+        "mase": 0.3986
+      },
+      {
+        "model": "gbm",
+        "h": 4,
+        "n": 149,
+        "mae": 324.9365,
+        "mape": 0.1192,
+        "mase": 0.5008
+      },
+      {
+        "model": "last_value",
+        "h": 1,
+        "n": 149,
+        "mae": 110.5839,
+        "mape": 0.0454,
+        "mase": 0.1705
+      },
+      {
+        "model": "last_value",
+        "h": 2,
+        "n": 149,
+        "mae": 193.1946,
+        "mape": 0.0758,
+        "mase": 0.2978
+      },
+      {
+        "model": "last_value",
+        "h": 3,
+        "n": 149,
+        "mae": 275.5503,
+        "mape": 0.1075,
+        "mase": 0.4247
+      },
+      {
+        "model": "last_value",
+        "h": 4,
+        "n": 149,
+        "mae": 354.1074,
+        "mape": 0.1376,
+        "mase": 0.5458
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 1,
+        "n": 149,
+        "mae": 288.4407,
+        "mape": 0.1123,
+        "mase": 0.4446
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 2,
+        "n": 149,
+        "mae": 387.8402,
+        "mape": 0.1496,
+        "mase": 0.5978
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 3,
+        "n": 149,
+        "mae": 477.0572,
+        "mape": 0.1833,
+        "mase": 0.7353
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 4,
+        "n": 149,
+        "mae": 556.4224,
+        "mape": 0.2145,
+        "mase": 0.8577
+      }
+    ],
+    "spikes": [
+      {
+        "model": "ets",
+        "origins": 149,
+        "actual_spikes": 12,
+        "hits": 2,
+        "hit_rate": 0.1667,
+        "hit_rate_ci95": [
+          0.04696414761482223,
+          0.44803635738467273
+        ],
+        "alarms": 9,
+        "precision": 0.2222
+      },
+      {
+        "model": "gbm",
+        "origins": 149,
+        "actual_spikes": 12,
+        "hits": 1,
+        "hit_rate": 0.0833,
+        "hit_rate_ci95": [
+          0.014864709450773478,
+          0.35388592179859524
+        ],
+        "alarms": 6,
+        "precision": 0.1667
+      },
+      {
+        "model": "last_value",
+        "origins": 149,
+        "actual_spikes": 12,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "hit_rate_ci95": [
+          0.0,
+          0.2425007574992425
+        ],
+        "alarms": 0,
+        "precision": NaN
+      },
+      {
+        "model": "seasonal_naive",
+        "origins": 149,
+        "actual_spikes": 12,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "hit_rate_ci95": [
+          0.0,
+          0.2425007574992425
+        ],
+        "alarms": 15,
+        "precision": 0.0
+      }
+    ]
+  },
+  "Tomato": {
+    "series_start": "2002-04-15",
+    "series_end": "2026-11-30",
+    "weeks_missing": 62,
+    "origins": 149,
+    "runtime_s": 59.0,
+    "accuracy": [
+      {
+        "model": "ets",
+        "h": 1,
+        "n": 149,
+        "mae": 217.9053,
+        "mape": 0.0843,
+        "mase": 0.4158
+      },
+      {
+        "model": "ets",
+        "h": 2,
+        "n": 149,
+        "mae": 407.2056,
+        "mape": 0.1541,
+        "mase": 0.7771
+      },
+      {
+        "model": "ets",
+        "h": 3,
+        "n": 149,
+        "mae": 577.5142,
+        "mape": 0.2169,
+        "mase": 1.1021
+      },
+      {
+        "model": "ets",
+        "h": 4,
+        "n": 149,
+        "mae": 733.1562,
+        "mape": 0.2773,
+        "mase": 1.3991
+      },
+      {
+        "model": "gbm",
+        "h": 1,
+        "n": 149,
+        "mae": 193.7604,
+        "mape": 0.0772,
+        "mase": 0.3698
+      },
+      {
+        "model": "gbm",
+        "h": 2,
+        "n": 149,
+        "mae": 362.3499,
+        "mape": 0.1409,
+        "mase": 0.6915
+      },
+      {
+        "model": "gbm",
+        "h": 3,
+        "n": 149,
+        "mae": 469.7291,
+        "mape": 0.1794,
+        "mase": 0.8964
+      },
+      {
+        "model": "gbm",
+        "h": 4,
+        "n": 149,
+        "mae": 554.943,
+        "mape": 0.2155,
+        "mase": 1.059
+      },
+      {
+        "model": "last_value",
+        "h": 1,
+        "n": 149,
+        "mae": 221.4631,
+        "mape": 0.0826,
+        "mase": 0.4226
+      },
+      {
+        "model": "last_value",
+        "h": 2,
+        "n": 149,
+        "mae": 395.7383,
+        "mape": 0.1489,
+        "mase": 0.7552
+      },
+      {
+        "model": "last_value",
+        "h": 3,
+        "n": 149,
+        "mae": 532.349,
+        "mape": 0.2032,
+        "mase": 1.0159
+      },
+      {
+        "model": "last_value",
+        "h": 4,
+        "n": 149,
+        "mae": 638.2886,
+        "mape": 0.2503,
+        "mase": 1.2181
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 1,
+        "n": 149,
+        "mae": 640.8709,
+        "mape": 0.2466,
+        "mase": 1.223
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 2,
+        "n": 149,
+        "mae": 863.9585,
+        "mape": 0.3337,
+        "mase": 1.6487
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 3,
+        "n": 149,
+        "mae": 1083.6659,
+        "mape": 0.4175,
+        "mase": 2.068
+      },
+      {
+        "model": "seasonal_naive",
+        "h": 4,
+        "n": 149,
+        "mae": 1263.6521,
+        "mape": 0.4865,
+        "mase": 2.4115
+      }
+    ],
+    "spikes": [
+      {
+        "model": "ets",
+        "origins": 149,
+        "actual_spikes": 30,
+        "hits": 9,
+        "hit_rate": 0.3,
+        "hit_rate_ci95": [
+          0.16664562643958933,
+          0.4787612101166018
+        ],
+        "alarms": 26,
+        "precision": 0.3462
+      },
+      {
+        "model": "gbm",
+        "origins": 149,
+        "actual_spikes": 30,
+        "hits": 10,
+        "hit_rate": 0.3333,
+        "hit_rate_ci95": [
+          0.19230295526846194,
+          0.5122027418616973
+        ],
+        "alarms": 21,
+        "precision": 0.4762
+      },
+      {
+        "model": "last_value",
+        "origins": 149,
+        "actual_spikes": 30,
+        "hits": 0,
+        "hit_rate": 0.0,
+        "hit_rate_ci95": [
+          0.0,
+          0.113517091390478
+        ],
+        "alarms": 0,
+        "precision": NaN
+      },
+      {
+        "model": "seasonal_naive",
+        "origins": 149,
+        "actual_spikes": 30,
+        "hits": 12,
+        "hit_rate": 0.4,
+        "hit_rate_ci95": [
+          0.24590394326083403,
+          0.5767994750172616
+        ],
+        "alarms": 41,
+        "precision": 0.2927
+      }
+    ]
+  }
+}

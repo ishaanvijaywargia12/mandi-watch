@@ -10,7 +10,7 @@ make warehouse forecast bi
 This writes the CSVs in `results/bi/` (described in `bi/export.py`).
 
 ## 2. Connect (Tableau Public desktop app, free)
-1. Open Tableau Public → Connect → **Text file** → `results/bi/weekly_market_prices.csv`.
+1. Open Tableau Public → Connect → **Text file** → `results/bi/weekly_market_prices.csv` (about 290 MB and 3.2M rows; not committed, so run `make bi` first).
 2. In the data-source pane, add the other CSVs as **separate data sources** (not joins). Their grains
    differ, and joining them would duplicate rows.
 3. Check the data types: `week_start` is Date, `modal_price` is Number (decimal), and `state` gets the

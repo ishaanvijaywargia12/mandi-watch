@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs Spark or other heavy steps"]
+pythonpath = ["."]

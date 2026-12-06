@@ -1,0 +1,9 @@
+[
+ {"State":"Maharashtra","District":"Nashik","Market":"Lasalgaon APMC","Commodity":"Onion","Variety":"Red","Grade":"FAQ","Arrival_Date":"02/01/2024","Min_Price":"1500","Max_Price":"2100","Modal_Price":"1900","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Nashik","Market":"Lasalgaon","Commodity":"Onion","Variety":"Red","Grade":"FAQ","Arrival_Date":"03/01/2024","Min_Price":"1400","Max_Price":"2000","Modal_Price":"1800","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Nashik","Market":"Lasalgaon","Commodity":"Onion","Variety":"Red","Grade":"FAQ","Arrival_Date":"03/01/2024","Min_Price":"1400","Max_Price":"2000","Modal_Price":"1800","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Pune","Market":"Pune(Moshi)","Commodity":"Onion","Variety":"Other","Grade":"FAQ","Arrival_Date":"02/01/2024","Min_Price":"1000","Max_Price":"2200","Modal_Price":"0","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Pune","Market":"Pune","Commodity":"Onion","Variety":"Other","Grade":"FAQ","Arrival_Date":"02/01/2024","Min_Price":"2500","Max_Price":"2000","Modal_Price":"2200","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Pune","Market":"Pune","Commodity":"Onion","Variety":"Other","Grade":"FAQ","Arrival_Date":"03/01/2024","Min_Price":"1500","Max_Price":"2000","Modal_Price":"2600","Commodity_Code":"23"},
+ {"State":"Maharashtra","District":"Pune","Market":"Pune","Commodity":"Onion","Variety":"Other","Grade":"FAQ","Arrival_Date":"bad-date","Min_Price":"1500","Max_Price":"2000","Modal_Price":"1900","Commodity_Code":"23"}
+]

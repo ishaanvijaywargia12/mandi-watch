@@ -1,0 +1,7 @@
+[
+ {"state":"Karnataka","district":"Bangalore","market":"Bangalore","commodity":"Tomato","variety":"Hybrid","grade":"FAQ","arrival_date":"05/12/2026","min_price":"800","max_price":"1400","modal_price":"1100"},
+ {"state":"Karnataka","district":"Bangalore","market":"Bengaluru APMC","commodity":"Tomato","variety":"Local","grade":"FAQ","arrival_date":"05/12/2026","min_price":"700","max_price":"1200","modal_price":"1000"},
+ {"state":"Karnataka","district":"Kolar","market":"Kolar","commodity":"Tomato","variety":"Hybrid","grade":"FAQ","arrival_date":"05/12/2026","min_price":"900","max_price":"1500","modal_price":"1200"},
+ {"state":"Karnataka","district":"Kolar","market":"Kolar","commodity":"Tomato","variety":"Hybrid","grade":"FAQ","arrival_date":"05/12/2026","min_price":"900","max_price":"1500","modal_price":"1250"},
+ {"state":"Karnataka","district":"Mysore","market":"Mysore (Bandipalya)","commodity":"Tomato","variety":"Hybrid","grade":"FAQ","arrival_date":"05/12/2026","min_price":"900","max_price":"1500","modal_price":"150000"}
+]

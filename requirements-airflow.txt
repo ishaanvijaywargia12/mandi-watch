@@ -1,0 +1,6 @@
+apache-airflow==3.4.0
+duckdb==2.0.1
+pandas==2.3.3
+pyarrow==26.0.1
+python-dotenv==1.2.4
+requests==2.34.2

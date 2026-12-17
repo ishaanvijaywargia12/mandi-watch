@@ -10,6 +10,8 @@ and a pre-registered study of export bans whose answer turned out to be "inconcl
 ![Airflow](https://img.shields.io/badge/Airflow-3-lightgrey)
 ![tests](https://img.shields.io/badge/pytest-48%20tests-green)
 
+**Try it: https://ishaanvijaywargia12.github.io/mandi-watch/**
+
 ## Highlights
 
 - **15,128,666** price rows from the data.gov.in API (2001-01 to 2026-12) cleaned in PySpark: **354,401**
@@ -196,7 +198,8 @@ and the full fixed-effects DiD model, and the Hindi alert text.
 
 ## Limitations
 
-- **Not deployed.** Everything runs locally. There is no published Tableau dashboard (the extract and
+- **Only a static price explorer is hosted** (`docs/`, data written by `scripts/export_web.py`). The pipeline
+  runs locally, and the hosted prices are a snapshot. There is no published Tableau dashboard (the extract and
   steps are ready) and no Databricks run.
 - **Forecast gains are not significance-tested**, and the 149 origins overlap. Spike results rest on 12
   (onion) and 30 (tomato) events, so their CIs are wide.

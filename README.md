@@ -8,6 +8,7 @@ and a pre-registered study of export bans whose answer turned out to be "inconcl
 ![PySpark](https://img.shields.io/badge/PySpark-4.3-orange)
 ![dbt](https://img.shields.io/badge/dbt-DuckDB-yellow)
 ![Airflow](https://img.shields.io/badge/Airflow-3-lightgrey)
+[![ci](https://github.com/ishaanvijaywargia12/mandi-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/ishaanvijaywargia12/mandi-watch/actions/workflows/ci.yml)
 ![tests](https://img.shields.io/badge/pytest-48%20tests-green)
 
 **Try it: https://ishaanvijaywargia12.github.io/mandi-watch/**
